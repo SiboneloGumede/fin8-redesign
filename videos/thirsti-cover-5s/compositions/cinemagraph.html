@@ -1,0 +1,66 @@
+<!-- Adapted from the HyperFrames cinemagraph registry block: one living region. -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body>
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+    #cinemagraph-camera { position: absolute; inset: 0; transform-origin: 65% 45%; }
+    #cinemagraph-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    #cinemagraph-water {
+      position: absolute; left: 0; bottom: 0; width: 860px; height: 166px;
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, #000 0%, #000 83%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 83%, transparent 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="cinemagraph" data-width="1920" data-height="1080" data-duration="5">
+    <div id="cinemagraph-camera" data-layout-allow-overflow>
+      <img id="cinemagraph-photo" data-var-src="cover" src="assets/thirsti-cover.webp" alt="THIRSTI spring-water bottles beside a Cape Town rock pool" data-layout-allow-overflow>
+      <canvas id="cinemagraph-water" width="860" height="166" aria-hidden="true" data-layout-ignore></canvas>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const image = document.getElementById("cinemagraph-photo");
+      const canvas = document.getElementById("cinemagraph-water");
+      const context = canvas.getContext("2d");
+      const clock = { t: 0 };
+      const width = 1920, height = 1080;
+
+      // Only existing foreground-water pixels move. Bottles, lettering,
+      // rocks and mountain stay untouched by the local water motion.
+      function drawWater() {
+        if (!image.complete || !image.naturalWidth) return;
+        const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+        const cropY = (image.naturalHeight * scale - height) / 2;
+        const cropX = (image.naturalWidth * scale - width) / 2;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        for (let row = 0; row < canvas.height; row += 2) {
+          const feather = Math.min(1, Math.max(0, (row - 12) / 32));
+          const wave = (Math.sin(row * .09 - clock.t * 1.8) * 2.5 + Math.sin(row * .17 + clock.t * 1.2) * 1.1) * feather;
+          const vertical = Math.sin(row * .07 + clock.t * 1.4) * .55 * feather;
+          context.globalAlpha = .78 * feather;
+          context.drawImage(image,
+            cropX / scale, (height - canvas.height + row + cropY + vertical) / scale,
+            canvas.width / scale, 2.1 / scale,
+            wave, row, canvas.width, 2.1);
+        }
+        context.globalAlpha = 1;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cinemagraph-camera",
+        { scale: 1, x: 0, y: 0 },
+        { scale: 1.032, x: -6, y: -2, duration: 4.8, ease: "sine.inOut" }, 0);
+      tl.to(clock, { t: 5, duration: 5, ease: "none" }, 0);
+      tl.eventCallback("onUpdate", drawWater);
+      window.__timelines["cinemagraph"] = tl;
+      image.addEventListener("load", drawWater, { once: true });
+      drawWater();
+    })();
+  </script>
+</template>
+</body>
+</html>

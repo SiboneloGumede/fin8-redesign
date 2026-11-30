@@ -1,0 +1,12 @@
+{
+  "name": "fin8-redesign",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --env-file-if-exists=booking/.env.local booking-server.mjs",
+    "dev": "node --env-file-if-exists=booking/.env.local --watch booking-server.mjs",
+    "test": "node --test tests/booking*.test.mjs"
+  }
+}

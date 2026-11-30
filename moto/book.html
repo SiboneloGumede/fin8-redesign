@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Book a free consultation — FIN8</title>
+  <meta name="description" content="Choose your consultation, adviser, date and time. Book your free Fin8 consultation online.">
+  <meta name="theme-color" content="#080a0b">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="booking.css">
+  <script src="booking.js" type="module"></script>
+</head>
+<body class="booking-page">
+  <a class="skip-link" href="#booking-main">Skip to booking</a>
+  <header class="booking-header">
+    <a class="booking-brand" href="index.html" aria-label="FIN8 home"><img src="assets/fin8-white.svg" alt="FIN8" width="116" height="37"></a>
+    <a class="booking-button booking-button-secondary booking-header-back" href="index.html">Back to Fin8</a>
+  </header>
+
+  <main class="booking-main" id="booking-main">
+    <div class="booking-page-heading">
+      <p class="booking-eyebrow">A CONVERSATION COMES FIRST</p>
+      <h1>LET’S PLAN<br>YOUR NEXT CHAPTER.</h1>
+      <p>Independent advice. A time that works for you.</p>
+    </div>
+
+    <div id="booking-flow">
+      <nav class="booking-progress" aria-label="Booking progress"><ol id="booking-steps"></ol></nav>
+      <div class="booking-layout">
+        <div class="booking-panel" id="booking-panel" aria-busy="false">
+          <div class="booking-panel-heading"><p class="booking-eyebrow">YOUR CONSULTATION</p><h2>Let’s get started.</h2><p>Loading your consultation options…</p></div>
+        </div>
+        <aside class="booking-summary" id="booking-summary" aria-label="Your consultation summary"></aside>
+      </div>
+    </div>
+
+    <section class="booking-result" id="booking-result" hidden aria-labelledby="booking-result-title"></section>
+
+    <noscript><div class="booking-notice">Please enable JavaScript to book online, or email <a href="mailto:Info@fin8.co.za">Info@fin8.co.za</a> to arrange a consultation.</div></noscript>
+  </main>
+  <footer class="booking-footer"><p>FIN8 Independent Financial Advisers (Pty) Ltd.</p><span>Authorised FSP 52380</span><a href="https://fin8.co.za/wp-content/uploads/2025/08/POPIA-Privacy-Statement.pdf" target="_blank" rel="noopener">Privacy statement</a></footer>
+</body>
+</html>

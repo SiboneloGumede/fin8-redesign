@@ -1,0 +1,10 @@
+node_modules/
+booking-data/
+.env
+.env.local
+booking/.env.local
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+.vercel

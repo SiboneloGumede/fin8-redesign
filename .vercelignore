@@ -1,0 +1,21 @@
+# Private data and secrets: never upload
+booking-data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+booking/.env.local
+
+# Booking server (needs a long-running Node host; not served by Vercel)
+booking/
+booking-server.mjs
+package.json
+tests/
+
+# Internal notes, previews and unused media
+*.md
+moto/archive/
+moto/preview-*.jpg
+videos/
+.DS_Store

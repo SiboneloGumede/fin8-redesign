@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIN8 — Independent advice. A future that’s yours.</title>
+  <meta name="description" content="Independent insurance advice built around your life. Explore personal, commercial, health, life and investment cover with FIN8, an authorised Financial Services Provider. FSP 52380.">
+  <meta name="theme-color" content="#080a0b">
+  <script>
+    (() => {
+      try {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const restored = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        if (reduced || restored || (location.hash && location.hash !== '#home')) return;
+        document.documentElement.classList.add('opening-pending');
+        window.fin8OpeningTimeout = setTimeout(() => {
+          document.documentElement.classList.remove('opening-pending');
+          document.dispatchEvent(new Event('fin8:skip-opening'));
+          document.querySelectorAll('[data-opening-inert]').forEach(element => {
+            element.inert = false;
+            element.removeAttribute('data-opening-inert');
+          });
+        }, 6500);
+      } catch (_) { /* The page remains available if the opening is unsupported. */ }
+    })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero-stage.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/logo-data.js" defer></script>
+  <script src="opening.js" defer></script>
+  <script src="globe.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="opening-screen" id="opening-screen" data-phase="preparing">
+    <canvas id="opening-canvas" aria-hidden="true"></canvas>
+  </div>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="FIN8 home"><img src="assets/fin8-white.svg" alt="FIN8 Independent Financial Advisers" width="116" height="37"></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#services">Our services</a>
+      <a href="#about">About Fin8</a>
+    </nav>
+    <a class="button nav-cta" href="book.html">Book a consultation</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" inert>
+    <a href="#services">Our services</a>
+    <a href="#about">About Fin8</a>
+    <a href="#partners">Our partners</a>
+    <a href="#academy">Fin8 Academy</a>
+    <a href="#faq">Your questions</a>
+    <a class="button button-light" href="book.html">Book a consultation</a>
+    <a class="mobile-email" href="mailto:Info@fin8.co.za">Info@fin8.co.za</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="home" data-theme="dark" aria-labelledby="hero-title">
+      <img class="hero-backdrop" src="assets/hero-stage.jpg" alt="" width="1586" height="992" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <h1 id="hero-title">BUILT AROUND<br>YOUR FUTURE</h1>
+      <div class="hero-sculpture" aria-hidden="true">
+        <img class="sculpture-shadow" src="assets/fin8-symbol.svg" alt="" width="568" height="818">
+        <img class="sculpture-face" src="assets/fin8-symbol.svg" alt="" width="568" height="818">
+        <span class="sculpture-foot"></span>
+      </div>
+      <div class="hero-action"><a class="button button-light button-wide" href="book.html">Find your peace of mind</a></div>
+    </section>
+
+    <section class="earth-section" id="about" data-theme="dark" aria-labelledby="about-title">
+      <div class="section-heading earth-heading" data-reveal>
+        <h2 id="about-title">INDEPENDENT ADVICE.<br>A WORLD OF POSSIBILITY.</h2>
+        <p>For your life, your business, and everything in between.<br class="desktop-break"> We bring you suitable, relevant advice that puts you first.</p>
+        <a class="button button-light button-wide" href="book.html">Get to know your options</a>
+      </div>
+      <div class="globe-visual" aria-hidden="true">
+        <canvas id="earth-canvas" width="900" height="900"></canvas>
+        <span class="globe-tag globe-tag-one"><i></i>100% South African owned</span>
+        <span class="globe-tag globe-tag-two"><i></i>Independent by choice</span>
+        <span class="globe-tag globe-tag-three"><i></i>Advice built around you</span>
+      </div>
+      <div class="earth-bottom"><span>ROOTED IN SOUTH AFRICA.</span><span>FOCUSED ON YOUR FUTURE.</span></div>
+    </section>
+
+    <section class="beyond-section" data-theme="dark" aria-labelledby="beyond-title">
+      <div class="beyond-sticky">
+        <div class="beyond-glow" aria-hidden="true"></div>
+        <div class="advice-object" aria-hidden="true">
+          <div class="advice-object-front">
+            <img class="object-logo" src="assets/fin8-white.svg" alt="" width="145" height="46">
+            <img class="object-mark" src="assets/fin8-symbol.svg" alt="" width="100" height="144">
+            <span class="object-label">YOUR LIFE. YOUR BUSINESS. YOUR FUTURE.</span>
+            <span class="object-caption">INDEPENDENT ADVICE</span>
+          </div>
+          <div class="advice-object-edge"></div>
+        </div>
+        <div class="section-heading beyond-heading" data-reveal>
+          <h2 id="beyond-title">YOUR COVER IS<br>ONLY THE BEGINNING.</h2>
+          <p>A real relationship. Independent thinking.<br>Someone in your corner, every step of the way.</p>
+          <a class="button button-light button-wide" href="book.html">Let’s talk about your future</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="adviser-section" data-theme="dark" aria-labelledby="adviser-title">
+      <img class="full-bleed adviser-photo" src="../assets/img/photos/fin8-image-3.jpg" alt="Advisers meeting around a boardroom table" width="1600" height="1067" loading="lazy">
+      <div class="photo-shade" aria-hidden="true"></div>
+      <div class="adviser-content">
+        <h2 id="adviser-title" data-reveal>REAL PEOPLE.<br>PERSONAL ADVICE.<br>LASTING TRUST.</h2>
+
+      </div>
+    </section>
+
+    <section class="brand-scene" data-theme="dark" aria-label="The Fin8 approach">
+      <img class="full-bleed" src="../assets/img/photos/fin8-image-12.jpg" alt="" width="1600" height="1067" loading="lazy">
+      <div class="photo-shade" aria-hidden="true"></div>
+      <div class="brand-scene-top"><span>GOING THE EXTRA MILE.</span><time class="local-time" aria-label="Current time in South Africa">SOUTH AFRICA · SAST</time></div>
+      <img class="brand-scene-symbol" src="assets/fin8-symbol.svg" alt="FIN8" width="260" height="375" loading="lazy">
+
+    </section>
+
+    <section class="services-section" id="services" data-theme="light" aria-labelledby="services-title">
+      <div class="service-photo-wrap">
+        <img id="service-photo" src="../assets/img/photos/fin8-service-interior.webp" alt="A dark, minimal concrete interior with a low bed and a leather chair" width="2217" height="885" loading="lazy">
+        <div class="service-photo-shade"></div>
+        <span class="service-photo-label" id="service-photo-label">PROTECT WHAT MATTERS TO YOU.</span>
+      </div>
+      <div class="services-content">
+        <h2 id="services-title" data-reveal>MADE FOR THE LIFE<br>YOU’RE BUILDING.</h2>
+        <div class="service-list" aria-label="Explore our services">
+          <details class="service-row" open data-photo="../assets/img/photos/fin8-service-interior.webp" data-label="PROTECT WHAT MATTERS TO YOU.">
+            <summary><span class="service-number">01</span><h3>Personal short-term</h3><p>Protect your vehicle, your home, and the things that make it yours.</p><span class="service-indicator" aria-hidden="true"></span></summary>
+            <div class="service-detail"><p>Personal motor vehicles, personal property, and personal liability. We compare cover from major insurers to suit your circumstances.</p><a class="text-button" href="book.html?service=personal">Discuss personal cover</a></div>
+          </details>
+          <details class="service-row" data-photo="../assets/img/photos/fin8-image-3.jpg" data-label="CONFIDENCE TO KEEP MOVING.">
+            <summary><span class="service-number">02</span><h3>Commercial short-term</h3><p>Cover that keeps your business moving, whatever comes next.</p><span class="service-indicator" aria-hidden="true"></span></summary>
+            <div class="service-detail"><p>Commercial vehicles, heavy vehicles, taxis and buses, commercial property, and public liability. Independent advice for private companies and public sector organisations.</p><a class="text-button" href="book.html?service=commercial">Discuss business cover</a></div>
+          </details>
+          <details class="service-row" data-photo="../assets/img/photos/fin8-image-12.jpg" data-label="THE DETAILS MAKE THE DIFFERENCE.">
+            <summary><span class="service-number">03</span><h3>Specialist risks</h3><p>Considered solutions for complex needs and specialist industries.</p><span class="service-indicator" aria-hidden="true"></span></summary>
+            <div class="service-detail"><p>Plant and machinery, contractors all risks, goods in transit, professional indemnity, and engineering. We take the time to understand the detail.</p><a class="text-button" href="book.html?service=specialist">Discuss specialist cover</a></div>
+          </details>
+          <details class="service-row" data-photo="../assets/img/photos/fin8-image-7.jpg" data-label="YOUR WELLBEING COMES FIRST.">
+            <summary><span class="service-number">04</span><h3>Health &amp; wellness</h3><p>Make informed choices for your health and your family’s wellbeing.</p><span class="service-indicator" aria-hidden="true"></span></summary>
+            <div class="service-detail"><p>Understand the available health and wellness options with guidance from an adviser who takes your needs into account.</p><a class="text-button" href="book.html?service=health">Discuss health cover</a></div>
+          </details>
+          <details class="service-row" data-photo="../assets/img/photos/fin8-image-8.jpg" data-label="LOOK FORWARD WITH CONFIDENCE.">
+            <summary><span class="service-number">05</span><h3>Life &amp; investment</h3><p>Look after the people you love. Plan for the future you want.</p><span class="service-indicator" aria-hidden="true"></span></summary>
+            <div class="service-detail"><p>Relevant life and investment insurance advice, built around your circumstances and your long-term goals.</p><a class="text-button" href="book.html?service=life">Discuss your future</a></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="network-section" id="partners" data-theme="dark" aria-labelledby="network-title">
+      <img class="full-bleed" src="../assets/img/photos/fin8-image-2.jpg" alt="Glass buildings framing the sky" width="800" height="1198" loading="lazy">
+      <div class="photo-shade" aria-hidden="true"></div>
+      <div class="section-heading network-heading" data-reveal>
+        <p class="eyebrow">PERSONAL. COMMERCIAL. HEALTH. LIFE.</p>
+        <h2 id="network-title">OUR NETWORK.<br>YOUR ADVANTAGE.</h2>
+        <p>Contracts and agencies with major insurers.<br>More options. One independent point of view.</p>
+        <a class="button button-light button-wide" href="book.html">Explore your options</a>
+      </div>
+    </section>
+    <section class="partner-strip" data-theme="light" aria-label="Our insurance partners">
+      <div class="partner-marquee" role="group" tabindex="0" aria-label="Scrolling insurance partner logos">
+        <div class="partner-track">
+          <ul class="partner-group" aria-label="Insurance partners">
+            <li><img src="../assets/img/partners/p10.jpg" alt="Santam" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p12.jpg" alt="Old Mutual Insure" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p22.jpg" alt="Discovery" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p28.jpg" alt="Hollard" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p32.jpg" alt="Sanlam" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p04.jpg" alt="Momentum" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p01.jpg" alt="Arrow Underwriting Managers" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p02.jpg" alt="HCV" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p03.jpg" alt="Alexander Forbes" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p05.jpg" alt="Acuideas" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p06.jpg" alt="ONE" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p07.jpg" alt="Senate Transport Underwriters" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p08.jpg" alt="SHA Risk Specialists" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p09.jpg" alt="FSP Solutions" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p11.jpg" alt="Absa" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p13.jpg" alt="Blue" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p14.jpg" alt="CIA Building Insurance Specialists" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p15.jpg" alt="Echelon Private Client Insurance" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p16.jpg" alt="Bryte" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p17.jpg" alt="CIB" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p18.jpg" alt="Bestmed" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p19.jpg" alt="Bonitas" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p20.jpg" alt="Medihelp" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p21.jpg" alt="KeyHealth" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p23.jpg" alt="VAPS HCV" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p24.jpg" alt="King Price" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p25.jpg" alt="Auto &amp; General" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p26.jpg" alt="Discovery Vitality" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p27.jpg" alt="Renasa" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p29.jpg" alt="Medshield" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p30.jpg" alt="EssentialMED" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p31.jpg" alt="Medgap" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p33.jpg" alt="Stratum Benefits" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p34.jpg" alt="Turnberry" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p35.jpg" alt="Momentum Multiply" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p36.jpg" alt="Sanlam Reality" width="160" height="80" decoding="async" draggable="false"></li>
+          </ul>
+          <ul class="partner-group" aria-hidden="true">
+            <li><img src="../assets/img/partners/p10.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p12.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p22.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p28.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p32.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p04.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p01.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p02.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p03.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p05.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p06.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p07.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p08.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p09.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p11.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p13.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p14.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p15.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p16.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p17.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p18.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p19.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p20.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p21.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p23.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p24.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p25.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p26.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p27.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p29.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p30.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p31.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p33.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p34.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p35.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+            <li><img src="../assets/img/partners/p36.jpg" alt="" width="160" height="80" decoding="async" draggable="false"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="academy-section" id="academy" data-theme="dark" aria-labelledby="academy-title">
+      <div class="academy-image"><img src="../assets/img/photos/fin8-image-11.jpg" alt="Young professionals learning together" width="1600" height="971" loading="lazy"></div>
+      <div class="academy-copy" data-reveal><p class="eyebrow">FIN8 ACADEMY</p><h2 id="academy-title">THE FUTURE<br>STARTS WITH<br>OPPORTUNITY.</h2><p>Developing young talent in insurance through bursaries, learnerships, skills programmes, internships, and work-based learning.</p><p class="academy-partners">Working with INSETA, IISA &amp; FIA.</p><a class="button button-light" href="book.html?service=academy">Explore opportunities</a></div>
+    </section>
+
+    <section class="team-section" id="team" data-theme="light" aria-labelledby="team-title">
+      <div class="team-heading"><h2 id="team-title" data-reveal>PEOPLE YOU CAN<br>PUT YOUR TRUST IN.</h2><p>Independent thinking. Shared values.<br>Meet the directors behind Fin8.</p></div>
+      <div class="team-grid">
+        <a class="team-person" href="mailto:Dino@fin8.co.za"><img src="../assets/img/team/dino.jpg" alt="Dino Kandhir" width="400" height="446" loading="lazy"><span>Dino Kandhir</span><small>Director</small></a>
+        <a class="team-person" href="mailto:jeetesh@fin8.co.za"><img src="../assets/img/team/jeetesh.jpg" alt="Jeetesh Ratibar" width="400" height="446" loading="lazy"><span>Jeetesh Ratibar</span><small>Director</small></a>
+        <a class="team-person" href="mailto:jennifer@fin8.co.za"><img src="../assets/img/team/jennifer.jpg" alt="Jennifer Pillay" width="400" height="446" loading="lazy"><span>Jennifer Pillay</span><small>Director</small></a>
+        <a class="team-person" href="mailto:nithianaidoo@fin8.co.za"><img src="../assets/img/team/nithia.jpg" alt="Nithia Naidoo" width="400" height="446" loading="lazy"><span>Nithia Naidoo</span><small>Director</small></a>
+        <a class="team-person" href="mailto:preggie@fin8.co.za"><img src="../assets/img/team/preggie.jpg" alt="Preggie Naidoo" width="400" height="446" loading="lazy"><span>Preggie Naidoo</span><small>Director</small></a>
+        <a class="team-person" href="mailto:rish@fin8.co.za"><img src="../assets/img/team/rish.jpg" alt="Rish Sundraj" width="400" height="446" loading="lazy"><span>Rish Sundraj</span><small>Director</small></a>
+        <a class="team-person" href="mailto:ronel@fin8.co.za"><img src="../assets/img/team/ronel.jpg" alt="Ronel van Niekerk" width="400" height="446" loading="lazy"><span>Ronel van Niekerk</span><small>Director</small></a>
+        <a class="team-person" href="mailto:saneel@fin8.co.za"><img src="../assets/img/team/saneel.jpg" alt="Saneel Dookaran" width="400" height="446" loading="lazy"><span>Saneel Dookaran</span><small>Director</small></a>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" data-theme="light" aria-labelledby="faq-title">
+      <h2 id="faq-title">FREQUENTLY<br>ASKED QUESTIONS</h2>
+      <div class="faq-group"><h3>ABOUT FIN8</h3><div class="faq-questions">
+        <details><summary>Who is Fin8?<span aria-hidden="true"></span></summary><p>FIN8 Independent Financial Advisers (Pty) Ltd is a level 2 B-BBEE, 100% South African owned independent authorised Financial Services Provider, FSP 52380. We offer a full suite of personal and commercial insurance advisory services.</p></details>
+        <details><summary>What does independent advice mean?<span aria-hidden="true"></span></summary><p>We hold contracts and agencies with major insurance companies, allowing us to obtain multiple quotations based on your needs. Our focus is on suitable, relevant advice for your circumstances.</p></details>
+        <details><summary>Who do you work with?<span aria-hidden="true"></span></summary><p>We work with individuals, private companies, and public sector organisations. Our services span personal and commercial short-term, specialist risks, health and wellness, life, and investment insurance.</p></details>
+      </div></div>
+      <div class="faq-group"><h3>YOUR COVER</h3><div class="faq-questions">
+        <details><summary>What types of insurance can you help with?<span aria-hidden="true"></span></summary><p>We advise on personal vehicles, property and liability; commercial vehicles, property and public liability; specialist risks including engineering and professional indemnity; health and wellness; and life and investment insurance.</p></details>
+        <details><summary>Can you review my existing insurance?<span aria-hidden="true"></span></summary><p>Yes. We work to understand your needs and goals, review the cover you have, and obtain quotations where appropriate. An adviser can help you understand the options available to you.</p></details>
+        <details><summary>Can I meet with an adviser?<span aria-hidden="true"></span></summary><p>Yes. We believe in face-to-face service, advice, and accountability. Request a free consultation so we can discuss your needs and arrange the next step together.</p></details>
+      </div></div>
+      <div class="faq-group"><h3>GETTING STARTED</h3><div class="faq-questions">
+        <details><summary>How do I book a consultation?<span aria-hidden="true"></span></summary><p>Select “Book a consultation” and tell us a little about what you need, or email <a href="mailto:Info@fin8.co.za">Info@fin8.co.za</a>. Our enquiry form prepares an email for you to send from your own email app.</p></details>
+        <details><summary>When can I contact Fin8?<span aria-hidden="true"></span></summary><p>Our operating hours are Monday to Friday, 8am–5pm, and Saturday, 10am–2pm. We are closed on Sundays. Email Info@fin8.co.za and our team will get back to you.</p></details>
+        <details><summary>How is my personal information handled?<span aria-hidden="true"></span></summary><p>You can read our <a href="https://fin8.co.za/wp-content/uploads/2025/08/POPIA-Privacy-Statement.pdf" target="_blank" rel="noopener">POPIA privacy statement</a> for details on how we treat your personal information.</p></details>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact" data-theme="dark">
+    <div class="footer-top">
+      <div class="footer-invitation"><h2>A CLEARER WAY<br>TO LOOK AFTER<br>YOUR FUTURE.</h2><a class="button button-light button-wide" href="book.html">Book a free consultation</a></div>
+      <div class="footer-columns">
+        <div><h3>EXPLORE</h3><a href="#services">Our services</a><a href="#about">About Fin8</a><a href="#partners">Our partners</a><a href="#academy">Fin8 Academy</a><a href="#faq">Your questions</a></div>
+        <div><h3>CONTACT</h3><a href="mailto:Info@fin8.co.za">Info@fin8.co.za</a><p>Mon – Fri: 8am – 5pm<br>Sat: 10am – 2pm<br>Sun: Closed</p></div>
+        <div><h3>LEGAL</h3><a href="https://fin8.co.za/wp-content/uploads/2025/08/FIN8-PAIA.pdf" target="_blank" rel="noopener">PAIA manual</a><a href="https://fin8.co.za/wp-content/uploads/2025/08/POPIA-Privacy-Statement.pdf" target="_blank" rel="noopener">Privacy statement</a><a href="https://fin8.co.za/wp-content/uploads/2025/08/COMPLAINTS-MANAGEMENT.pdf" target="_blank" rel="noopener">Complaints policy</a><a href="https://fin8.co.za/wp-content/uploads/2025/08/CONFLICT-OF-INTEREST.pdf" target="_blank" rel="noopener">Conflict of interest</a></div>
+        <div><h3>JOIN FIN8</h3><a class="footer-text-button" href="book.html">Become a client</a><a class="footer-text-button" href="book.html?service=adviser">Independent advisers</a><a href="#academy">Learners &amp; interns</a><a class="footer-text-button" href="book.html?service=referral">Referral agents</a></div>
+      </div>
+    </div>
+
+    <div class="footer-bottom"><p>© <span id="year">2026</span> FIN8 Independent Financial Advisers (Pty) Ltd.</p><p>An authorised Financial Services Provider. FSP 52380.</p></div>
+  </footer>
+</body>
+</html>

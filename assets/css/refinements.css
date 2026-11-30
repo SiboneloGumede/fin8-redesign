@@ -1,0 +1,150 @@
+/* Fin8 interaction refinements. Load after the page's own styles. */
+
+:root {
+  --t18: clamp(1rem, .55vw + .5rem, 1.125rem);
+  --t16: clamp(.875rem, .45vw + .5rem, 1rem);
+}
+
+.main-nav {
+  font-size: max(.875rem, clamp(.82rem, .56vw + .46rem, 1.06rem));
+}
+
+.hdr .btn {
+  font-size: max(.875rem, clamp(.82rem, .56vw + .46rem, 1.12rem));
+}
+
+.ft-col {
+  font-size: .875rem;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --t18: 1rem;
+    --t16: .95rem;
+  }
+}
+
+.ref-skip-link {
+  position: fixed;
+  z-index: 120;
+  top: 1rem;
+  left: 1rem;
+  padding: .9rem 1.3rem;
+  border: 2px solid var(--amber);
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: var(--cream-2);
+  font-size: 1rem;
+  font-weight: 600;
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.ref-skip-link:focus {
+  transform: translateY(0);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--cream-2);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--navy-deep);
+}
+
+/* Keep the reference's ink and fill responses available from the keyboard. */
+.main-nav a:focus-visible::after,
+.main-nav .dd-title:focus-visible span::after,
+.ft-links a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Nav and button hover/focus responses (lime pill, arrow swap) now live in site.css,
+   matched to the CHEIFS header at the owner's request (25 Nov); focus mirrors hover there. */
+
+.menu-links a:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+.choice:focus-visible {
+  background: var(--text-on-dark);
+  color: var(--ink);
+  border-color: var(--text-on-dark);
+}
+
+.popup-close:focus-visible {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.popup-close:focus-visible svg {
+  stroke: var(--ink);
+}
+
+.person:focus-visible .nm::after {
+  transform: scaleX(1);
+}
+
+.person .ph {
+  display: block;
+}
+
+.menu-panel[aria-hidden="true"] {
+  box-shadow: none;
+}
+
+.photo-card .pc-btn:focus-visible {
+  transform: scale(1.07);
+}
+
+.dir-pop {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dir-pop .dir-card {
+  max-height: calc(100dvh - 2 * var(--frame));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scenes .site-footer {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scenes .sc-footer > [data-footer] {
+  height: 100%;
+  min-height: 0;
+}
+
+@media (pointer: coarse) {
+  .menu-group > button,
+  .menu-links a,
+  .menu-group .mg-box a {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before,
+  .btn .btn-ico svg,
+  .main-nav a::after,
+  .main-nav .dd-title span::after,
+  .dd-title svg,
+  .dd-box,
+  .icon-btn,
+  .menu-links a svg,
+  .menu-group > button svg,
+  .menu-group .mg-box,
+  .menu-scrim,
+  .choice,
+  .popup-close,
+  .ft-links a::after,
+  .person img,
+  .person .nm::after,
+  .photo-card .pc-btn,
+  .logo-svg .lg-word {
+    transition-duration: .01ms;
+  }
+}
